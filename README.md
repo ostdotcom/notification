@@ -5,8 +5,8 @@
 [![Downloads per month](https://img.shields.io/npm/dm/@openstfoundation/openst-notification.svg?maxAge=3600)][npm]
 [![Gitter](https://img.shields.io/gitter/room/OpenSTFoundation/github.js.svg?maxAge=3600)][gitter]
 
-OpenST Notification helps publish critical events from OpenST platform and other related packages. 
-All events get published using node EventEmitter and if configured, events are also published through 
+OpenST Notification helps publish critical events from OpenST platform and other related packages.
+All events get published using node EventEmitter and if configured, events are also published through
 RabbitMQ, using topic based exchange.
 
 
@@ -33,10 +33,10 @@ export OST_RMQ_HEARTBEATS='30'
 
 - Basic example on how to listen a specific event. Arguments passed are:
   - <b>Events</b> (mandatory) - List of events to subscribe to
-  - <b>Options</b> (mandatory) - 
-    - <b>Queue Name</b> (optional) - Name of the queue on which you want to receive all your subscribed events. These queues and events, published in them, have TTL of 6 days. If queue name is not passed, a queue with unique name is created and is deleted when subscriber gets disconnected.
+  - <b>Options</b> (mandatory) -
+    - <b>Queue Name</b> (optional) - Name of the queue on which you want to receive all your subscribed events. These queues and events published in them have TTL of 6 days. If queue name is not passed, a queue with a unique name is created and is deleted when the subscriber gets disconnected.
   - <b>Callback</b> (mandatory) - Callback method will be invoked whenever there is a new notification
-  
+
 ```js
 const openSTNotification = require('@openstfoundation/openst-notification');
 openSTNotification.subscribeEvent.rabbit(["event.ProposedBrandedToken"], {queue: 'myQueue'}, function(msgContent){console.log('Consumed message -> ', msgContent)})
@@ -54,7 +54,7 @@ openSTNotification.subscribeEvent.rabbit(["event.ProposedBrandedToken", "obBoard
 - Basic example on how to listen a specific event. Arguments passed are:
   - <b>Events</b> (mandatory) - List of events to subscribe to
   - <b>Callback</b> (mandatory) - Callback method will be invoked whenever there is a new notification
-  
+
 ```js
 const openSTNotification = require('@openstfoundation/openst-notification');
 openSTNotification.subscribeEvent.local(["event.ProposedBrandedToken"], function(msgContent){console.log('Consumed message -> ', msgContent)})
@@ -68,7 +68,7 @@ openSTNotification.subscribeEvent.local(["event.ProposedBrandedToken"], function
 const openSTNotification = require('@openstfoundation/openst-notification');
 openSTNotification.publishEvent.perform(
   {
-    topics:["event.ProposedBrandedToken"], 
+    topics:["event.ProposedBrandedToken"],
     message: {
 	  kind: "event_received",
 	  payload: {
@@ -81,7 +81,7 @@ openSTNotification.publishEvent.perform(
         chain_kind: 'kind of the chain'
 	  }
 	}
-  })	
+  })
 ```
 
 For further implementation details, please refer [API documentation][api-docs].
@@ -90,4 +90,3 @@ For further implementation details, please refer [API documentation][api-docs].
 [npm]: https://www.npmjs.com/package/@openstfoundation/openst-notification
 [travis]: https://travis-ci.org/OpenSTFoundation/openst-notification
 [api-docs]: https://openstfoundation.github.io/openst-notification/
-   
